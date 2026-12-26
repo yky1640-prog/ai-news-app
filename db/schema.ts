@@ -19,6 +19,8 @@ export const articles = pgTable(
     source: text("source", { enum: ["techcrunch", "theverge"] }).notNull(),
     url: text("url").notNull(),
     originalTitle: text("original_title").notNull(),
+    // 피드에 작성자가 없으면 null
+    author: text("author"),
     titleKo: text("title_ko").notNull(),
     summaryKo: text("summary_ko").notNull(),
     // null이면 '미분류'

@@ -96,6 +96,7 @@
 | source | text | techcrunch / theverge |
 | url | text | (userId, url)은 유일 |
 | originalTitle | text | 원문 제목 |
+| author | text, null 허용 | 원문 기사의 작성자. 피드에 없으면 null |
 | titleKo | text | 한국어 제목 |
 | summaryKo | text | 한국어 요약 |
 | categoryId | integer FK, null 허용 | null이면 미분류. 카테고리 삭제 시 set null |
