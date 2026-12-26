@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { Suspense } from "react";
+import { getOrCreateCategories } from "@/lib/categories";
 
 export default function Home() {
   return (
@@ -13,7 +14,19 @@ export default function Home() {
 
 async function NewsHome() {
   // 로그인하지 않았으면 /sign-in으로 보낸다
-  await auth.protect();
+  const { userId } = await auth.protect();
+  const categories = await getOrCreateCategories(userId);
 
-  return <p>로그인되었습니다. 뉴스 목록은 아직 준비 중입니다.</p>;
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <ul aria-label="카테고리" className="flex flex-wrap justify-center gap-2">
+        {categories.map((category) => (
+          <li key={category.id} className="rounded-full border px-3 py-1 text-sm">
+            {category.name}
+          </li>
+        ))}
+      </ul>
+      <p>뉴스 목록은 아직 준비 중입니다.</p>
+    </div>
+  );
 }

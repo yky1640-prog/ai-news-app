@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AI 뉴스 수집기(한국어 UI). 요청할 때마다 RSS 피드 두 개(TechCrunch AI, The Verge AI)를 읽고, 새 기사를 Claude가 한국어로 번역·요약해 사용자 카테고리로 분류한 뒤 카드로 보여 준다. 고른 카드는 노션 데이터베이스에 저장한다. **기능, 데이터 모델, 파일 구조, 환경 변수, 완료 기준은 `PRD.md`가 기준이다.** 구현 전에 반드시 읽는다.
 
-현재 상태: 스캐폴드만 있다(create-next-app + 의존성 설치). PRD 6장의 앱 코드는 아직 작성하지 않았다.
+현재 상태: Clerk 로그인과 Neon DB 계층(`db/`, `drizzle.config.ts`, 첫 로그인 시 기본 카테고리 생성)까지 작성했다. 뉴스 가져오기·카테고리 관리·노션 저장은 아직 없다. Neon 브랜치 설정은 `neon.ts`, 연결 정보는 `.neon`(커밋 안 함)이다.
 
 ## 명령어
 
@@ -35,4 +35,4 @@ AI 뉴스 수집기(한국어 UI). 요청할 때마다 RSS 피드 두 개(TechCr
 - **노션 저장** (`lib/notion-mcp.ts`): 서버가 `@modelcontextprotocol/sdk`로 `@notionhq/notion-mcp-server`를 stdio로 띄우고, 페이지 생성 도구 이름은 `listTools()`로 확인한다(하드코딩 금지). 고정된 `NOTION_TOKEN` / `NOTION_DATABASE_ID` 하나로 데이터베이스에 한 행을 쓴다. 성공하면 기사에 `notionPageId`를 기록하고 버튼을 '저장됨'으로 바꾼다. stdio 방식은 계속 실행되는 Node 서버에서만 동작한다. 서버리스에 배포하려면 MCP 서버를 HTTP 모드로 띄우고 `StreamableHTTPClientTransport`를 쓴다.
 - **DB:** Neon Postgres를 `drizzle-orm/neon-http`로 연결(`db/index.ts`), 스키마는 `db/schema.ts`.
 
-환경 변수(`.env.local`, 아직 만들지 않음): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, `ANTHROPIC_API_KEY`, `NOTION_TOKEN`, `NOTION_DATABASE_ID`.
+환경 변수(`.env.local`, Neon 값은 `neon env pull`로 채움. `drizzle-kit`은 `DATABASE_URL_UNPOOLED`를 씀): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, `ANTHROPIC_API_KEY`, `NOTION_TOKEN`, `NOTION_DATABASE_ID`.

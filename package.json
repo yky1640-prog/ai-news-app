@@ -12,6 +12,8 @@
     "@anthropic-ai/sdk": "^1.23.0",
     "@clerk/nextjs": "^7.15.3",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.2.0",
     "@neondatabase/serverless": "^1.2.2",
     "@notionhq/notion-mcp-server": "^2.7.0",
     "drizzle-orm": "^0.45.4",
