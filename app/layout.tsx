@@ -26,17 +26,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-in">
-          <header className="flex h-16 items-center justify-between gap-4 px-4">
-            <span className="font-semibold">AI 뉴스 수집기</span>
+        <ClerkProvider
+          signInUrl="/sign-in"
+          signUpUrl="/sign-in"
+          appearance={{ variables: { colorPrimary: "#1d4ed8" } }}
+        >
+          <header className="flex h-16 items-center justify-between gap-4 border-b border-line bg-surface px-4 sm:px-6">
+            <span className="text-lg font-bold text-primary">AI 뉴스 수집기</span>
             <div className="flex items-center gap-4">
               <Suspense>
                 <Show when="signed-out">
                   <SignInButton>
-                    <button className="cursor-pointer">로그인</button>
+                    <button className="cursor-pointer text-sm font-semibold text-primary">로그인</button>
                   </SignInButton>
                   <SignUpButton>
-                    <button className="cursor-pointer">회원가입</button>
+                    <button className="cursor-pointer rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-surface">
+                      회원가입
+                    </button>
                   </SignUpButton>
                 </Show>
                 <Show when="signed-in">

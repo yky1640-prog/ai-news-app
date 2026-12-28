@@ -1,0 +1,32 @@
+import type { ArticleCard } from "@/lib/articles";
+
+const SOURCE_NAMES = { techcrunch: "TechCrunch", theverge: "The Verge" };
+
+const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "Asia/Seoul" });
+
+export function NewsCard({ article }: { article: ArticleCard }) {
+  return (
+    <article className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md">
+      <span className="self-start rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+        {article.categoryName ?? "미분류"}
+      </span>
+      <h2 className="text-lg font-bold leading-snug">{article.titleKo}</h2>
+      <p className="text-[15px] leading-7 text-muted">{article.summaryKo}</p>
+      <footer className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
+        <p className="text-muted">
+          {SOURCE_NAMES[article.source]} ·{" "}
+          <time dateTime={article.publishedAt.toISOString()}>{dateFormat.format(article.publishedAt)}</time>
+        </p>
+        <a
+          href={article.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`원문 보기: ${article.titleKo}`}
+          className="shrink-0 font-semibold text-primary hover:underline"
+        >
+          원문 보기 ↗
+        </a>
+      </footer>
+    </article>
+  );
+}
