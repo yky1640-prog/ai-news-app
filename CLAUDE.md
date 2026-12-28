@@ -3,12 +3,15 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 @AGENTS.md
+@ui.md
 
 ## 프로젝트
 
 AI 뉴스 수집기(한국어 UI). 요청할 때마다 RSS 피드 두 개(TechCrunch AI, The Verge AI)를 읽고, 새 기사를 Claude가 한국어로 번역·요약해 사용자 카테고리로 분류한 뒤 카드로 보여 준다. 고른 카드는 노션 데이터베이스에 저장한다. **기능, 데이터 모델, 파일 구조, 환경 변수, 완료 기준은 `PRD.md`가 기준이다.** 구현 전에 반드시 읽는다.
 
-현재 상태: Clerk 로그인과 Neon DB 계층(`db/`, `drizzle.config.ts`, 첫 로그인 시 기본 카테고리 생성)까지 작성했다. 뉴스 가져오기·카테고리 관리·노션 저장은 아직 없다. Neon 브랜치 설정은 `neon.ts`, 연결 정보는 `.neon`(커밋 안 함)이다.
+**화면의 모양과 동작(색상, 글꼴, 레이아웃, 컴포넌트 스타일)은 `ui.md`가 기준이다.** UI를 만들거나 고치기 전에 반드시 읽고, 디자인 규칙을 바꾸면 `ui.md`도 함께 고친다.
+
+현재 상태: Clerk 로그인과 Neon DB 계층(`db/`, `drizzle.config.ts`, 첫 로그인 시 기본 카테고리 생성)까지 작성했다. 대시보드(`/dashboard`, `/`), 뉴스 가져오기, 카테고리 추가까지 있다. 카테고리 수정·삭제 화면(`/categories`), 카드의 카테고리 변경, 노션 저장은 아직 없다. Neon 브랜치 설정은 `neon.ts`, 연결 정보는 `.neon`(커밋 안 함)이다.
 
 ## 명령어
 
