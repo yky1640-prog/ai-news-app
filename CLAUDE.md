@@ -33,7 +33,8 @@ AI 뉴스 수집기(한국어 UI). 요청할 때마다 RSS 피드 두 개(TechCr
 ## 아키텍처 (PRD 기준)
 
 - **인증·데이터 분리:** `/sign-in`을 뺀 모든 페이지와 Server Action을 Clerk로 보호한다. `categories`와 `articles`의 모든 행에 Clerk `userId`가 있고, 모든 쿼리는 이 값으로 걸러야 한다. 유일성도 사용자 단위다: `(userId, name)`, `(userId, url)`.
-- **가져오기 흐름** (`app/actions/news.ts` → `lib/rss.ts` → `lib/claude.ts`): 두 피드를 읽음(피드당 최대 20건) → Claude를 부르기 *전에* DB에 이미 있는 URL을 제외(비용 관리) → 새 기사를 묶어 Claude를 한 번 호출(`claude-sonnet-5-5`, structured JSON 출력: `titleKo`, `summaryKo`, `category`) → 저장. 피드 하나가 실패해도 다른 피드는 계속 처리하고 실패를 UI에 알린다. 원문 전체는 저장하지 않고 요약과 링크만 저장한다.
+- **가져오기 현재 상태:** Claude 호출은 아직 연결하지 않았다. `titleKo`·`summaryKo`에 원문 제목과 RSS 요약을 임시로 저장하고(`titleKo = originalTitle`이면 미번역), 중복은 `(userId, url)` 제약으로 거른다. 아래는 목표 흐름이다.
+- **가져오기 흐름** (`app/actions/news.ts` → `lib/rss.ts` → `lib/claude.ts`): 두 피드를 읽음(지난 24시간) → Claude를 부르기 *전에* DB에 이미 있는 URL을 제외(비용 관리) → 새 기사를 묶어 Claude를 한 번 호출(`claude-sonnet-5-5`, structured JSON 출력: `titleKo`, `summaryKo`, `category`) → 저장. 피드 하나가 실패해도 다른 피드는 계속 처리하고 실패를 UI에 알린다. 원문 전체는 저장하지 않고 요약과 링크만 저장한다.
 - **카테고리:** 처음 로그인하면 기본 카테고리를 만든다(LLM/모델, 투자/비즈니스, 정책/규제, 제품/서비스, 연구, 기타). '미분류'는 행이 아니라 `categoryId = null`이다(FK `on delete set null`). 카테고리를 바꿔도 기존 기사는 다시 분류하지 않는다.
 - **노션 저장** (`lib/notion-mcp.ts`): 서버가 `@modelcontextprotocol/sdk`로 `@notionhq/notion-mcp-server`를 stdio로 띄우고, 페이지 생성 도구 이름은 `listTools()`로 확인한다(하드코딩 금지). 고정된 `NOTION_TOKEN` / `NOTION_DATABASE_ID` 하나로 데이터베이스에 한 행을 쓴다. 성공하면 기사에 `notionPageId`를 기록하고 버튼을 '저장됨'으로 바꾼다. stdio 방식은 계속 실행되는 Node 서버에서만 동작한다. 서버리스에 배포하려면 MCP 서버를 HTTP 모드로 띄우고 `StreamableHTTPClientTransport`를 쓴다.
 - **DB:** Neon Postgres를 `drizzle-orm/neon-http`로 연결(`db/index.ts`), 스키마는 `db/schema.ts`.

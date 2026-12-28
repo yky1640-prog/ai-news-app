@@ -5,7 +5,7 @@ const FEEDS = [
   { source: "theverge", name: "The Verge", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
 ] as const;
 
-const MAX_PER_FEED = 20;
+const WINDOW_MS = 24 * 60 * 60 * 1000;
 const MAX_EXCERPT = 1500;
 
 export type FeedItem = {
@@ -17,6 +17,21 @@ export type FeedItem = {
   publishedAt: Date;
 };
 
+// Atom의 summary는 HTML 그대로라서 태그와 문자 참조를 직접 푼다
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+function toText(html: string) {
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
+      if (code[0] !== "#") return ENTITIES[code.toLowerCase()] ?? match;
+      const point = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+      return point <= 0x10ffff ? String.fromCodePoint(point) : match;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function readFeed({ source, url }: (typeof FEEDS)[number]): Promise<FeedItem[]> {
   // TechCrunch는 User-Agent가 없는 요청을 403으로 거절한다
   const response = await fetch(url, {
@@ -27,21 +42,26 @@ async function readFeed({ source, url }: (typeof FEEDS)[number]): Promise<FeedIt
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   const feed = await new Parser().parseString(await response.text());
 
-  return feed.items.slice(0, MAX_PER_FEED).flatMap((item) => {
-    if (!item.link || !item.title) return [];
+  const since = Date.now() - WINDOW_MS;
+  return feed.items.flatMap((item) => {
+    // 발행일이 없으면 24시간 이내인지 알 수 없으므로 제외한다
+    if (!item.link || !item.title || !item.isoDate) return [];
+    const publishedAt = new Date(item.isoDate);
+    if (publishedAt.getTime() < since) return [];
     const { author } = item as { author?: string };
     return {
       source,
       url: item.link,
       originalTitle: item.title,
       author: item.creator ?? author ?? null,
-      excerpt: (item.contentSnippet ?? "").slice(0, MAX_EXCERPT),
-      publishedAt: item.isoDate ? new Date(item.isoDate) : new Date(),
+      // The Verge는 contentSnippet이 본문 전체라서 summary를 먼저 쓴다
+      excerpt: toText(item.summary || item.contentSnippet || "").slice(0, MAX_EXCERPT),
+      publishedAt,
     };
   });
 }
 
-/** 두 피드를 읽는다. 하나가 실패해도 나머지는 돌려주고, 실패한 곳의 이름을 함께 알린다. */
+/** 두 피드에서 지난 24시간의 기사를 읽는다. 하나가 실패해도 나머지는 돌려주고, 실패한 곳의 이름을 함께 알린다. */
 export async function readFeeds() {
   const results = await Promise.allSettled(FEEDS.map(readFeed));
   const items: FeedItem[] = [];
