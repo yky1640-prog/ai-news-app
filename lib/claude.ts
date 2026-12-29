@@ -1,12 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { FeedItem } from "@/lib/rss";
 
 const UNCATEGORIZED = "미분류";
 
 /** 새 기사 묶음을 한 번의 호출로 번역·요약·분류한다. 결과는 입력과 같은 순서다. */
-export async function summarizeArticles(items: FeedItem[], categoryNames: string[]) {
+export async function summarizeArticles<T extends { originalTitle: string; excerpt: string }>(
+  items: T[],
+  categoryNames: string[],
+) {
   const schema = z.object({
     articles: z.array(
       z.object({
