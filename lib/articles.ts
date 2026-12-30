@@ -14,6 +14,7 @@ export function getArticles(userId: string) {
       publishedAt: articles.publishedAt,
       categoryId: articles.categoryId,
       categoryName: categories.name,
+      notionPageId: articles.notionPageId,
     })
     .from(articles)
     .leftJoin(categories, eq(articles.categoryId, categories.id))

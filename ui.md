@@ -113,7 +113,7 @@
 |---|---|
 | 카드 | `flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md` |
 | 배지 | `self-start rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary` |
-| 하단 | `mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-sm` |
+| 하단 | `mt-auto flex flex-col gap-3 border-t border-line pt-4 text-sm` |
 | 원문 링크 | `shrink-0 font-semibold text-primary hover:underline` |
 
 - 하단에 `mt-auto`를 써서 같은 줄 카드의 하단 위치를 맞춘다.
@@ -121,14 +121,14 @@
 - 발행일은 `ko-KR` 긴 형식, 서울 시간대다(예: 2026년 12월 27일).
 - 원문 링크는 새 탭으로 열고 `aria-label`에 기사 제목을 넣는다.
 
-### 카드 동작 (예정)
+### 카드 동작
 
-- **카테고리 변경:** 배지 위치에 선택 목록(`select`)을 두고 배지처럼 꾸민다.
-- **노션 저장:** 하단에 보조 버튼을 둔다. 자리가 좁으면 `flex-wrap`으로 줄을 바꾼다.
+- **카테고리 변경 (예정):** 배지 위치에 선택 목록(`select`)을 두고 배지처럼 꾸민다.
+- **노션 저장** (`components/SaveButton.tsx`): 하단의 출처·링크 줄 아래에 보조 버튼을 둔다. 오류 문구는 버튼 옆에 두고, 자리가 좁으면 `flex-wrap`으로 줄을 바꾼다.
 
 | 상태 | 글자 | 비고 |
 |---|---|---|
-| 기본 | 노션 저장 | 보조 버튼 |
+| 기본 | 뉴스 저장 | 보조 버튼 |
 | 저장 중 | 저장 중… | 비활성 |
 | 저장됨 | 저장됨 ✓ | 비활성 |
 | 실패 | 다시 시도 | 오류 문구를 함께 표시 |
@@ -138,7 +138,7 @@
 | 종류 | 클래스 |
 |---|---|
 | 주요 (뉴스 가져오기) | `cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-surface hover:opacity-90` |
-| 보조 (노션 저장, 취소) | `cursor-pointer rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary-soft` |
+| 보조 (뉴스 저장, 취소) | `cursor-pointer rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary-soft` |
 | 비활성 | `disabled:cursor-not-allowed disabled:opacity-50` 추가 |
 
 ## 8. 로딩·빈 화면·알림
