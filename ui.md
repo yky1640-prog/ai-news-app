@@ -49,7 +49,7 @@
 │  최신 AI 뉴스                          [ 뉴스 가져오기 ] │  제목 영역
 │  해외 AI 소식을 한국어 요약으로 빠르게 읽어 보세요.      │
 │                                                          │
-│  (전체) (LLM/모델) (연구) … (미분류) (+ 카테고리 추가)   │  카테고리
+│  (전체) (연구) … (+ 카테고리 추가)    [ 검색어 ] [ 검색 ] │  카테고리·검색
 │                                                          │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐                │
 │  │ 뉴스 카드 │  │ 뉴스 카드 │  │ 뉴스 카드 │              │  카드 그리드
@@ -62,14 +62,26 @@
 | 헤더 | `flex h-16 items-center justify-between gap-4 border-b border-line bg-surface px-4 sm:px-6` |
 | 본문 | `mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6` |
 | 제목 영역 | `flex flex-wrap items-end justify-between gap-4` |
-| 카테고리 줄 | `mt-8 flex flex-wrap items-center gap-2` |
+| 카테고리·검색 줄 | `mt-8 flex flex-wrap items-start gap-x-4 gap-y-3` |
+| 카테고리 탭 | `flex flex-1 basis-96 flex-wrap items-center gap-2` |
+| 검색창 | `ml-auto flex w-full items-center gap-2 sm:w-auto` |
 | 카드 그리드 | `mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3` |
 
 카드는 모바일에서 1열, `sm`부터 2열, `lg`부터 3열이다.
 
+### 키워드 검색 (`components/SearchBar.tsx`)
+
+- 카테고리 줄의 오른쪽 끝에 둔다. 자리가 좁으면 아래 줄로 내려간다(모바일에서는 전체 너비).
+- '검색' 버튼을 누르거나 Enter를 누를 때만 검색한다. 입력하는 동안에는 바뀌지 않는다.
+- 선택한 카테고리 안에서 한국어 제목·요약·원문 제목을 대소문자 구분 없이 찾는다. 카테고리를 바꿔도 검색어는 유지한다.
+- 검색 중에는 '초기화' 버튼(보조 버튼)과 "'키워드' 검색 결과 N건"(`role="status"`)을 보여 준다. 빈 검색어로 검색해도 해제된다.
+- 결과가 없으면 빈 화면 상자에 "검색 결과가 없습니다."를 보여 준다.
+- 검색하면 1페이지로 돌아간다.
+- 입력란: `rounded-lg border border-line bg-surface px-4 py-1.5 text-sm` (`aria-label="뉴스 검색어"`), '검색'은 주요 버튼이다.
+
 ### 페이지 나누기 (`components/Pagination.tsx`)
 
-- 한 페이지에 카드를 9개까지 보여 준다. 선택한 카테고리의 결과를 나눈다.
+- 한 페이지에 카드를 9개까지 보여 준다. 선택한 카테고리와 검색어의 결과를 나눈다.
 - 그리드 아래 가운데에 **처음 → 이전 → 페이지 번호 → 다음 → 끝**을 둔다. 한 페이지뿐이면 숨긴다.
 - 번호는 첫 페이지, 마지막 페이지, 현재 페이지 앞뒤 2개만 보여 준다. 번호가 이어지지 않는 곳에는 `...`(`text-muted`, 누를 수 없음)을 둔다. 예: `1 ... 48 49 [50] 51 52 ... 100`
 - 1페이지에서는 '처음'·'이전'을, 마지막 페이지에서는 '다음'·'끝'을 비활성화한다.

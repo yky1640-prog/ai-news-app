@@ -20,7 +20,7 @@ export function CategoryTabs({ categories, selected, onSelect }: Props) {
   ];
 
   return (
-    <div role="group" aria-label="카테고리 필터" className="mt-8 flex flex-wrap items-center gap-2">
+    <div role="group" aria-label="카테고리 필터" className="flex flex-1 basis-96 flex-wrap items-center gap-2">
       {tabs.map(({ value, label }) => (
         <button
           key={value ?? "none"}

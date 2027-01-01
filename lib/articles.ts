@@ -9,6 +9,7 @@ export function getArticles(userId: string) {
       id: articles.id,
       source: articles.source,
       url: articles.url,
+      originalTitle: articles.originalTitle,
       titleKo: articles.titleKo,
       summaryKo: articles.summaryKo,
       publishedAt: articles.publishedAt,
