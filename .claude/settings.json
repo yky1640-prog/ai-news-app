@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path // empty' | tr -d '\\r'); case \"$f\" in *.js|*.jsx|*.ts|*.tsx) \"$CLAUDE_PROJECT_DIR/node_modules/.bin/prettier\" --write \"$f\" ;; esac",
+            "command": "f=$(node -e 'let s=\"\";process.stdin.setEncoding(\"utf8\").on(\"data\",d=>s+=d).on(\"end\",()=>process.stdout.write(JSON.parse(s).tool_input?.file_path??\"\"))'); case \"$f\" in *.js|*.jsx|*.ts|*.tsx) \"$CLAUDE_PROJECT_DIR/node_modules/.bin/prettier\" --write \"$f\" ;; esac",
             "timeout": 30,
             "statusMessage": "Prettier 실행 중..."
           }
