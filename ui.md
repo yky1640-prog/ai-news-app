@@ -119,12 +119,13 @@
 
 ## 6. 뉴스 카드 (`components/NewsCard.tsx`)
 
-위에서 아래 순서: **카테고리 배지 → 한국어 제목 → 요약 → 구분선 → 출처 · 발행일 / 원문 링크**
+위에서 아래 순서: **카테고리 배지(오른쪽 끝에 삭제 버튼) → 한국어 제목 → 요약 → 구분선 → 출처 · 발행일 / 원문 링크**
 
 | 요소 | 클래스 |
 |---|---|
 | 카드 | `flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md` |
-| 배지 | `self-start rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary` |
+| 배지 줄 | `flex flex-wrap items-start gap-2` |
+| 배지 | `rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary` |
 | 하단 | `mt-auto flex flex-col gap-3 border-t border-line pt-4 text-sm` |
 | 원문 링크 | `shrink-0 font-semibold text-primary hover:underline` |
 
@@ -136,6 +137,7 @@
 ### 카드 동작
 
 - **카테고리 변경 (예정):** 배지 위치에 선택 목록(`select`)을 두고 배지처럼 꾸민다.
+- **삭제** (`components/DeleteButton.tsx`): 카드 오른쪽 상단의 `✕` 버튼(`aria-label`에 기사 제목). 누르면 확인 없이 DB에서 삭제하고 카드가 사라진다. 삭제 중에는 비활성이며, 실패하면 배지 아래에 "뉴스를 삭제하지 못했습니다."를 보여 준다.
 - **노션 저장** (`components/SaveButton.tsx`): 하단의 출처·링크 줄 아래에 보조 버튼을 둔다. 오류 문구는 버튼 옆에 두고, 자리가 좁으면 `flex-wrap`으로 줄을 바꾼다.
 
 | 상태 | 글자 | 비고 |
